@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Gateway</title>
+    <style>
+        body {
+            background-color: antiquewhite;
+            font-family: Arial, sans-serif;
+            margin: 10px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        /* সুন্দর এলাইনমেন্টের জন্য ফ্লেক্সবক্স স্টাইল */
+        div {
+            border: 1px solid #000;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 8px 0;
+            padding: 8px;
+            gap: 5px;
+        }
+
+        h3 {
+            margin: 0;
+            font-size: 14px;
+            flex: 1; /* নাম ও নম্বর সমান জায়গা নিবে */
+            word-break: break-word;
+        }
+
+        input {
+            width: 65px;
+            padding: 5px;
+            font-size: 14px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+
+        /* বাটন স্টাইল */
+        a {
+            display: inline-block;
+            text-align: center;
+            font-size: 14px;
+            height: 30px;
+            line-height: 30px;
+            width: 75px;
+            color: white;
+            text-decoration: none;
+            border: 2px solid white;
+            border-radius: 30px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* Cash In (বেগুনি) */
+        .btn-in {
+            background-color: rgb(171, 15, 192);
+        }
+
+        /* Cash Out (কমলা) */
+        .btn-out {
+            background-color: rgb(211, 84, 0);
+        }
+
+        /* ক্লিক করার পর অ্যাক্টিভ কালার (সবুজ) */
+        .aa {
+            background-color: rgb(81, 247, 81) !important;
+            color: rgb(0, 0, 0) !important;
+            border: 1px solid rgb(0, 0, 0) !important;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Payment Gateway DSR 11</h1>
+
+    <!-- ১ -->
+    <div>
+        <h3>1. 018135240534 DJ DON</h3>
+        <input type="number" id="amt1" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '018135240534', 'amt1', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '018135240534', 'amt1', this)">Cash Out</a>
+    </div>
+
+    <!-- ২ -->
+    <div>
+        <h3>2. 016243570930 APSORA</h3>
+        <input type="number" id="amt2" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '016243570930', 'amt2', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '016243570930', 'amt2', this)">Cash Out</a>
+    </div>
+
+    <!-- ৩ -->
+    <div>
+        <h3>3. 019534442473 BHALUKA PAPER</h3>
+        <input type="number" id="amt3" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '019534442473', 'amt3', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '019534442473', 'amt3', this)">Cash Out</a>
+    </div>
+
+    <!-- ৪ -->
+    <div>
+        <h3>4. 017829920853 T.F TELECOM</h3>
+        <input type="number" id="amt4" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '017829920853', 'amt4', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '017829920853', 'amt4', this)">Cash Out</a>
+    </div>
+
+    <!-- ৫ -->
+    <div>
+        <h3>5. 017213603758 SHANI</h3>
+        <input type="number" id="amt5" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '017213603758', 'amt5', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '017213603758', 'amt5', this)">Cash Out</a>
+    </div>
+
+    <!-- ৬ -->
+    <div>
+        <h3>6. 013024236163 AYAN</h3>
+        <input type="number" id="amt6" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '013024236163', 'amt6', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '013024236163', 'amt6', this)">Cash Out</a>
+    </div>
+
+    <!-- ৭ -->
+    <div>
+        <h3>7. 017253720409 SM ENTERPRICE</h3>
+        <input type="number" id="amt7" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '017253720409', 'amt7', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '017253720409', 'amt7', this)">Cash Out</a>
+    </div>
+
+    <!-- ৮ -->
+    <div>
+        <h3>8. 019712601905 AFJAL MEDICAL</h3>
+        <input type="number" id="amt8" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '019712601905', 'amt8', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '019712601905', 'amt8', this)">Cash Out</a>
+    </div>
+
+    <!-- ৯ -->
+    <div>
+        <h3>9. 019893255236 RZ PRINT</h3>
+        <input type="number" id="amt9" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '019893255236', 'amt9', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '019893255236', 'amt9', this)">Cash Out</a>
+    </div>
+
+    <!-- ১০ -->
+    <div>
+        <h3>10. 017188166159 ARIF 3 RASTA</h3>
+        <input type="number" id="amt10" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '017188166159', 'amt10', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '017188166159', 'amt10', this)">Cash Out</a>
+    </div>
+
+    <!-- ১১ -->
+    <div>
+        <h3>11. 019771825272 FARHAD 3 RASTA</h3>
+        <input type="number" id="amt11" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '019771825272', 'amt11', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '019771825272', 'amt11', this)">Cash Out</a>
+    </div>
+
+    <!-- ১২ -->
+    <div>
+        <h3>12. 017142985734 SHEIKH TELECOM</h3>
+        <input type="number" id="amt12" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '017142985734', 'amt12', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '017142985734', 'amt12', this)">Cash Out</a>
+    </div>
+
+    <!-- ১৩ -->
+    <div>
+        <h3>13. 013125717694 BAPPI SAYCLE</h3>
+        <input type="number" id="amt13" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '013125717694', 'amt13', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '013125717694', 'amt13', this)">Cash Out</a>
+    </div>
+
+    <!-- ১৪ -->
+    <div>
+        <h3>14. 016126170769 SALIM</h3>
+        <input type="number" id="amt14" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '016126170769', 'amt14', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '016126170769', 'amt14', this)">Cash Out</a>
+    </div>
+
+    <!-- ১৫ -->
+    <div>
+        <h3>15. 017342262318 MONJU</h3>
+        <input type="number" id="amt15" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '017342262318', 'amt15', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '017342262318', 'amt15', this)">Cash Out</a>
+    </div>
+
+    <!-- ১৬ -->
+    <div>
+        <h3>16. 018598326366 TUTUL 1</h3>
+        <input type="number" id="amt16" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '018598326366', 'amt16', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '018598326366', 'amt16', this)">Cash Out</a>
+    </div>
+
+    <!-- ১৭ -->
+    <div>
+        <h3>17. 016311884943 TUTUL 2</h3>
+        <input type="number" id="amt17" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '016311884943', 'amt17', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '016311884943', 'amt17', this)">Cash Out</a>
+    </div>
+
+    <!-- ১৮ -->
+    <div>
+        <h3>18. 017579646466 HAMIN</h3>
+        <input type="number" id="amt18" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '017579646466', 'amt18', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '017579646466', 'amt18', this)">Cash Out</a>
+    </div>
+
+    <!-- ১৯ -->
+    <div>
+        <h3>19. 017248172522 KASHEM</h3>
+        <input type="number" id="amt19" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '017248172522', 'amt19', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '017248172522', 'amt19', this)">Cash Out</a>
+    </div>
+
+    <!-- ২০ -->
+    <div>
+        <h3>20. 016155922828 SHONKHO</h3>
+        <input type="number" id="amt20" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '016155922828', 'amt20', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '016155922828', 'amt20', this)">Cash Out</a>
+    </div>
+
+    <!-- ২১ -->
+    <div>
+        <h3>21. 019597415318 HUZUR</h3>
+        <input type="number" id="amt21" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '019597415318', 'amt21', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '019597415318', 'amt21', this)">Cash Out</a>
+    </div>
+
+    <!-- ২২ -->
+    <div>
+        <h3>22. 017843274287 WAIS UDDIN</h3>
+        <input type="number" id="amt22" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '017843274287', 'amt22', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '017843274287', 'amt22', this)">Cash Out</a>
+    </div>
+
+    <!-- ২৩ -->
+    <div>
+        <h3>23. 016114556457 MONIR</h3>
+        <input type="number" id="amt23" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '016114556457', 'amt23', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '016114556457', 'amt23', this)">Cash Out</a>
+    </div>
+
+    <!-- ২৪ -->
+    <div>
+        <h3>24. 019117794441 NILOY</h3>
+        <input type="number" id="amt24" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '019117794441', 'amt24', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '019117794441', 'amt24', this)">Cash Out</a>
+    </div>
+
+    <!-- ২৫ -->
+    <div>
+        <h3>25. 016126494040 DELWAR</h3>
+        <input type="number" id="amt25" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '016126494040', 'amt25', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '016126494040', 'amt25', this)">Cash Out</a>
+    </div>
+
+    <!-- ২৬ -->
+    <div>
+        <h3>26. 017263047748 ROBBANI VAI</h3>
+        <input type="number" id="amt26" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '017263047748', 'amt26', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '017263047748', 'amt26', this)">Cash Out</a>
+    </div>
+
+    <!-- ২৭ -->
+    <div>
+        <h3>27. 016115272229 ROMAN</h3>
+        <input type="number" id="amt27" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '016115272229', 'amt27', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '016115272229', 'amt27', this)">Cash Out</a>
+    </div>
+
+    <!-- ২৮ -->
+    <div>
+        <h3>28. 019695423076 ALAM</h3>
+        <input type="number" id="amt28" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '019695423076', 'amt28', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '019695423076', 'amt28', this)">Cash Out</a>
+    </div>
+
+    <!-- ২৯ -->
+    <div>
+        <h3>29. 018382180101 SHIGMA</h3>
+        <input type="number" id="amt29" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '018382180101', 'amt29', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '018382180101', 'amt29', this)">Cash Out</a>
+    </div>
+
+    <!-- ৩০ -->
+    <div>
+        <h3>30. 017388380308 BADSHA</h3>
+        <input type="number" id="amt30" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '017388380308', 'amt30', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '017388380308', 'amt30', this)">Cash Out</a>
+    </div>
+
+    <!-- ৩১ -->
+    <div>
+        <h3>31. 019212775359 TAHERA</h3>
+        <input type="number" id="amt31" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '019212775359', 'amt31', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '019212775359', 'amt31', this)">Cash Out</a>
+    </div>
+
+    <!-- ৩২ -->
+    <div>
+        <h3>32. 017293012011 MONDOL</h3>
+        <input type="number" id="amt32" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '017293012011', 'amt32', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '017293012011', 'amt32', this)">Cash Out</a>
+    </div>
+
+    <!-- ৩৩ -->
+    <div>
+        <h3>33. 017299852760 TAWHID</h3>
+        <input type="number" id="amt33" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '017299852760', 'amt33', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '017299852760', 'amt33', this)">Cash Out</a>
+    </div>
+
+    <!-- ৩৪ -->
+    <div>
+        <h3>34. 017045466869 22 FEET VAI VAI</h3>
+        <input type="number" id="amt34" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '017045466869', 'amt34', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '017045466869', 'amt34', this)">Cash Out</a>
+    </div>
+
+    <!-- ৩৫ -->
+    <div>
+        <h3>35. 018786865643 MOMEN</h3>
+        <input type="number" id="amt35" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '018786865643', 'amt35', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '018786865643', 'amt35', this)">Cash Out</a>
+    </div>
+
+    <!-- ৩৬ -->
+    <div>
+        <h3>36. 018660029429 SIAM MEDICAL</h3>
+        <input type="number" id="amt36" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '018660029429', 'amt36', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '018660029429', 'amt36', this)">Cash Out</a>
+    </div>
+
+    <!-- ৩৭ -->
+    <div>
+        <h3>37. 017091644648 GIRLS SCLOOL</h3>
+        <input type="number" id="amt37" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '017091644648', 'amt37', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '017091644648', 'amt37', this)">Cash Out</a>
+    </div>
+
+    <!-- ৩৮ -->
+    <div>
+        <h3>38. 013211477852 PAPERFLY</h3>
+        <input type="number" id="amt38" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '013211477852', 'amt38', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '013211477852', 'amt38', this)">Cash Out</a>
+    </div>
+
+    <!-- ৩৯ -->
+    <div>
+        <h3>39. 013211515831 REDX</h3>
+        <input type="number" id="amt39" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '013211515831', 'amt39', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '013211515831', 'amt39', this)">Cash Out</a>
+    </div>
+
+    <!-- ৪০ -->
+    <div>
+        <h3>40. 017146728655 ME SANIB</h3>
+        <input type="number" id="amt40" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '017146728655', 'amt40', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '017146728655', 'amt40', this)">Cash Out</a>
+    </div>
+
+    <!-- ৪১ -->
+    <div>
+        <h3>41. 01333633258 ME AGENT 3</h3>
+        <input type="number" id="amt41" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '01333633258', 'amt41', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '01333633258', 'amt41', this)">Cash Out</a>
+    </div>
+
+    <!-- ৪২ -->
+    <div>
+        <h3>42. 01323102672 ME AGENT 4</h3>
+        <input type="number" id="amt42" placeholder="টাকা">
+        <a class="btn-in" href="javascript:void(0)" onclick="sendPay('in', '01323102672', 'amt42', this)">Cash In</a>
+        <a class="btn-out" href="javascript:void(0)" onclick="sendPay('out', '01323102672', 'amt42', this)">Cash Out</a>
+    </div>
+
+    <!-- জাভাস্ক্রিপ্ট ফাংশন -->
+    <script>
+        function sendPay(type, accountNumber, inputId, btnElement) {
+            let amount = document.getElementById(inputId).value;
+
+            if (amount === "" || amount === null) {
+                alert("দয়া করে টাকার পরিমাণ লিখুন!");
+            } else {
+                btnElement.classList.add('aa');
+
+                let ussdCode = "";
+
+                if (type === 'in') {
+                    ussdCode = "tel:*322*1*" + accountNumber + "*" + amount + "*2580*0%23";
+                } else if (type === 'out') {
+                    ussdCode = "tel:*322*2*" + accountNumber + "*" + amount + "*0%23";
+                }
+
+                window.location.href = ussdCode;
+            }
+        }
+    </script>
+
+</body>
+</html>
